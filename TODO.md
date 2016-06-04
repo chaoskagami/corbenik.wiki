@@ -15,8 +15,5 @@ Shortterm
  
 Longterm
 -------------
- * Attempt to create a replacement handler for Service 0x3D, AKA OutputDebugString(void const, int) to log to a file on SD.
-   * Might be a pipe dream. It still would be cool to capture debug logs from games.
-     * Pretty sure this goes over JTAG on PARTNER units and anything else >/dev/null.
  * Maybe replace svc 0xFF with something fancy.
  * Change some stdlib functions to more closely imitate their userland counterparts
