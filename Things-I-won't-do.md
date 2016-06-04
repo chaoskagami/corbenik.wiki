@@ -4,9 +4,7 @@ This is a ReiNAND only thing; get over it. Use ReiNAND if you want memekey, or u
 
  * Loading firmware from sysnand.
 
-IMHO, this is a bad idea for many reasons when you have a control freak CFW. It sounds great in theory; there's problems that hamper it from being truly a good idea. Namely, depending on when you a9lh'd you may have a very very old NATIVE_FIRM due to firm protection.
-
-I don't see this as a feature unless it's opt-in rather than opt-out or mandatory.
+Maybe someday. Not today. I don't see this as a feature unless it's opt-in rather than opt-out.
 
  * Gateway launcher dat
 
