@@ -10,8 +10,9 @@ You'll need the following to compile:
  * python2
  * arm-none-eabi-gcc (as in, devkitarm's)
  * bash (as /bin/bash)
+ * ctrulib (from git)
 
-To clone: use `git clone --recursive`. Some parts of this CFW are submodules.
+To clone: use `git clone`. There's no submodules at the moment, but there may be someday.
 
 To build: run `make`. Output is in `out`. Done. Optionally, parallel make works so pass `-jN` to speed up things.
 
