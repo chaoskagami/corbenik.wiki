@@ -1,6 +1,3 @@
-Things I won't implement (for a number of reasons)
-==========================
-
  * Memekey Support.
 
 This is a ReiNAND only thing; get over it. Use ReiNAND if you want memekey, or use memekey instead of the normal firmkey. I don't think I can do anything about this.
