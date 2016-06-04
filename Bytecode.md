@@ -118,4 +118,4 @@ and size data...
 next
  * 1 byte
  * Opcode 0xFF
-   * Resets state to default, and changes the base of code to the next instruction. This opcode is not meant to be used directly - it's emitted when generating caches.
+ * Resets state to default, and changes the base of code to the next instruction. This opcode is not meant to be used directly - it's emitted when generating caches.
