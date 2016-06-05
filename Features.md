@@ -76,7 +76,7 @@ My only real complaint about Luma is the sheer amount of pointer math instead of
 
 [6] Okay, first - I could rant about how NTR was harming us long run for hours. I won't rant for hours, but I will explain some of the rationale here:
 
-NTR is a secondary CFW; it's designed to be used with a primary one. It consists of a proprietary blob, ntr.bin which loads into memory with some offset patches done by BootNTR - then takes over the debug service(?) and subsequently the arm11 kernel and spawns a thread in HOME to keep itself resident[7].
+NTR is a secondary CFW; it's designed to be used with a primary one. It consists of a proprietary blob, ntr.bin which loads into memory with some offset patches done by BootNTR - then takes over the debug svc call(?), then the arm11 kernel and spawns a thread in HOME to keep itself resident[7].
 
 Normally, the functionality would be useful, but when you consider he's using techniques he hasn't bothered to doc on 3dbrew, you should by now know his goal is lock-in. From BootNTR and layeredFS it's also apparent he's a shitty coder[8].
 
@@ -84,7 +84,7 @@ He also quit development because people kept pestering him for source. I underst
 
 The point is; NTR is not your friend. It's unmaintained, and nobody but him can continue it due to the source code issue. Stop using it.
 
-[7] At least from what I can tell. See https://github.com/patois/NTRDisasm. This is an out of date version, as well. I have no idea how accurate I am here. I'd have to run NTR through a debugger.
+[7] At least from what I can tell. See https://github.com/patois/NTRDisasm. This is an out of date version, as well. I have no idea how accurate I am here. I'd have to run NTR through a debugger (and not the NTR debugger.)
 
 [8] Tell me that giant switch statement in BootNTR couldn't be implemented as a dynamic patcher on the 3DS itself, considering all of the python offset extractor code could be rewritten in C. Dare you. He also can't be bothered to port to 10.4 NATIVE_FIRM even though there's literally no difference that should break NTR.
 
