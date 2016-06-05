@@ -4,7 +4,7 @@ Bytecode format
 Instructions are one byte and have a variable number of bytes afterwards.
 
 Note that this file describes the instruction set AS THE VM INTERPRETS IT,
-e.g. not as you'd write it for the assembler. Notable, the size operand is normally automatically calculated.
+e.g. not as you'd write it for the assembler. Notable, the size operand is normally automatically calculated when it refers to data afterwards.
 
 Any integers of greater than one byte are not re-ordered to fit endianness.
 If you specify 0001 as a value, the vm will read this as: `uint16_t val = *((uint16_t*){0x00, 0x01})` Be aware of this.
@@ -83,7 +83,7 @@ set size data...
 test size data...
  * 2 + size bytes
  * opcode 0x06
- * Tests if the current location's data is equivalent to <data>. If equivalent, goes to the next instruction. If not, skips one operation. Doesn't cause abort.
+ * Tests if the current location's data is equivalent to data. If equivalent, goes to the next instruction. If not, skips one operation. Doesn't cause abort.
  * size
    * 1 byte
    * Size of data to test against.
@@ -114,6 +114,44 @@ and size data...
  * data
    * size bytes
    * Data to bitwise and with relative data.
+
+or size data...
+ * 2 + size bytes
+ * opcode 0x0A
+ * Performs an OR operation bitwise using data as a mask.
+ * size
+   * 1 byte
+   * Size of data
+ * data
+   * size bytes
+   * Data to bitwise or with relative data.
+
+xor size data...
+ * 2 + size bytes
+ * opcode 0x0B
+ * Performs an XOR operation bitwise using data as a mask.
+ * size
+   * 1 byte
+   * Size of data
+ * data
+   * size bytes
+   * Data to bitwise xor with relative data.
+
+not size
+ * 2 bytes
+ * opcode 0x0C
+ * Performs an NOT operation on data of size bytes.
+ * size
+   * 1 byte
+   * Size to perform bitwise not on
+
+ver version
+ * 3 bytes
+ * opcode 0x0D
+ * Acts like test - compares the uint16_t version of a software title against input version. If equivalent, goes to the next instruction. If not, skips one operation. Doesn't cause abort.
+ * version
+   * 2 bytes
+   * uint16_t to test version against
 
 next
  * 1 byte
