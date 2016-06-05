@@ -19,14 +19,13 @@ I also had a number of mad science experiments which would be very hard to perfo
 If you want to know how Corbenik sizes up to other CFWs as of NOW - see [[Features]]. I don't intend to sugarcoat - Corbenik is under development and is incomplete. There will be no stable release until a number of common features are implemented, such as emunand.
 
 However! It does have a few legs up on other CFWs, namely:
- * Injection of arbitrary ARM11 services, including svcBackdoor.
+ * Injection of arbitrary ARM11 svc calls, including svcBackdoor.
  * Bytecode patches.
-   * Not only corbenik, but the loader replacement uses them too.
  * Loader can resize titles in memory and append code to segments. This isn't well tested, and it isn't enabled.
  * Pretty much every simple patch that Luma3DS has, and most every patch for loader.
    * All of the common bits aside from EmuNand, Reboot, and the exception vector hook, basically.
- * Loader is STILL smaller than Nintendo's by two units.
- * Loader is a little slower to boot than Cakes, and loader takes negligibly longer to load stuff. I may be able to optimize more, but at this point it is fast enough to not impact me.
+ * Loader is STILL smaller than Nintendo's.
+ * The CFW is a little slower to boot than Cakes, and loader takes negligibly longer to load stuff. I may be able to optimize more, but at this point it is fast enough to not impact people.
 
 Feedback is welcome, but don't report anything obvious in nightlies. Corbenik is my day-to-day CFW now, so I'll run into the same bugs as you.
 
