@@ -41,12 +41,12 @@ Misc features by CFW:
    * ARM11 XN Clear (dev)
    * Exception vector hook (dev)
  * Corbenik
-   * Arbitrary service injection to empty slots.
+   * Arbitrary svc call injection, including backdoor.
    * Loader replacement. Uses patch files.
      * Baked in: langemu (based on Luma)
      * Baked in: CPU speed change
    * ARM11 XN Clear
-   * Alternate menu force (courtesy @Reisyukaku)
+   * AltMenu patch (courtesy @Reisyukaku)
 
 [1] I'm not just referring to speed; I'm referring to purpose-based optimization. For example; do you want something well documented? Would you choose a slower algorithm that can be more easily debugged at the expense of speed? Would you use preprocessor macros to use different implementations?
 
