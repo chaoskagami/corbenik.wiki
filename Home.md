@@ -29,7 +29,7 @@ However! It does have a few legs up on other CFWs, namely:
 
 Feedback is welcome, but don't report anything obvious in nightlies. Corbenik is my day-to-day CFW now, so I'll run into the same bugs as you.
 
-For compilation instructions, see [[Compiling]].
+For compilation instructions, see [[Building]].
 
 Unless otherwise noted, everything original in this repo can be used under the terms of the GNU GPLv3 or later. This includes situations where there's no copyright header within a source file. I get lazy with those; assume everything can be used under the GPLv3. No source files within this repo bear questionable licenses, I make sure when it is introduced.
 
