@@ -84,7 +84,7 @@ set size data...
 test size data...
  * 2 + size bytes
  * opcode 0x06
- * Tests if the current location's data is equivalent to data. If equivalent, goes to the next instruction. If not, skips one operation. Doesn't cause abort.
+ * Tests if the current location's data is equivalent to data, and sets flags accordingly.
  * size
    * 1 byte
    * Size of data to test against.
@@ -95,7 +95,7 @@ test size data...
 jmp offset
  * 3 bytes
  * opcode 0x07
- * Jumps to absolute offset instruction within the bytecode, and resumes execution from there. Note that the assembler should be passed the number of instruction, not the offset, and will automatically calculate the offset needed.
+ * Unconditionally jumps to absolute offset instruction within the bytecode, and resumes execution from there. Note that the assembler should be passed the number of instruction, not the offset, and will automatically calculate the offset needed.
  * offset
    * 2 bytes
    * Offset to jump to.
@@ -149,10 +149,63 @@ not size
 ver version
  * 3 bytes
  * opcode 0x0D
- * Acts like test - compares the uint16_t version of a software title against input version. If equivalent, goes to the next instruction. If not, skips one operation. Doesn't cause abort.
+ * Acts like test - compares the uint16_t version of a software title against input version. Sets flags accordingly.
  * version
    * 2 bytes
    * uint16_t to test version against
+
+clf
+ * 1 byte
+ * opcode 0x0E
+ * Clears flags set by test/ver.
+
+jmpeq offset
+ * 3 bytes
+ * opcode 0x17
+ * Jumps if equal flag is set to an absolute offset within the bytecode, and resumes execution from there. Note that the assembler should be passed the number of instruction, not the offset, and will automatically calculate the offset needed.
+ * offset
+   * 2 bytes
+   * Offset to jump to.
+
+jmpne offset
+ * 3 bytes
+ * opcode 0x27
+ * Jumps if equal flag is not set to an absolute offset within the bytecode, and resumes execution from there. Note that the assembler should be passed the number of instruction, not the offset, and will automatically calculate the offset needed.
+ * offset
+   * 2 bytes
+   * Offset to jump to.
+
+jmplt offset
+ * 3 bytes
+ * opcode 0x37
+ * Jumps if less than flag is set to an absolute offset within the bytecode, and resumes execution from there. Note that the assembler should be passed the number of instruction, not the offset, and will automatically calculate the offset needed.
+ * offset
+   * 2 bytes
+   * Offset to jump to.
+
+jmpgt offset
+ * 3 bytes
+ * opcode 0x47
+ * Jumps if greater than flag is set to an absolute offset within the bytecode, and resumes execution from there. Note that the assembler should be passed the number of instruction, not the offset, and will automatically calculate the offset needed.
+ * offset
+   * 2 bytes
+   * Offset to jump to.
+
+jmple offset
+ * 3 bytes
+ * opcode 0x57
+ * Jumps if less than or equal flag is set, to an absolute offset within the bytecode, and resumes execution from there. Note that the assembler should be passed the number of instruction, not the offset, and will automatically calculate the offset needed.
+ * offset
+   * 2 bytes
+   * Offset to jump to.
+
+jmpge offset
+ * 3 bytes
+ * opcode 0x67
+ * Jumps if greater than or equal flag is set, to an absolute offset within the bytecode, and resumes execution from there. Note that the assembler should be passed the number of instruction, not the offset, and will automatically calculate the offset needed.
+ * offset
+   * 2 bytes
+   * Offset to jump to.
 
 next
  * 1 byte
