@@ -7,7 +7,7 @@ Feature graph
 | CakesFW | Dec/Enc (SD) | Loadable Fixed | S EN T G Y P R | L B U I F | Speed/Read | Devs/Advanced Users | [2] |
 | Luma3DS | Enc(NAND) Dec(SD) | Builtin Dynamic | S E2 Y L B P U X R T G I | N/A | Speed |"Noob-proof" | [3] |
 | ReiNAND | Meme(SD) | Builtin Dynamic | S E1 L P F Y R | N/A | Readability | Minimalist | [4] |
-| Corbenik | Dec/Enc(SD) | Loadable Bytecode | S P Y L B F U X | none yet | Read/Speed | Advanced Devs | [5] |
+| Corbenik | Dec/Enc(SD) | Loadable Bytecode | S P Y L B F U X E1 | none yet | Read/Speed | Advanced Devs | [5] |
 | NTR | Hook | ARM11 Binaries | X F | X | Closed Src? | Being Dead | [6] |
 
  * R: Reboot patch
