@@ -1,4 +1,4 @@
-Okay, first thing's first. I can't support compiling on Windows. Use Linux. The repo abuses symbolic links, relies on certain software being present which isn't with devkitPro, and has host tools which are untested on Windows. You're on your own.
+Okay, first thing's first. I can't support compiling on Windows. The repo abuses symbolic links, relies on certain software being present which isn't with devkitPro, and has host tools which are untested on Windows. You're on your own. According to people on the forums, however, it builds fine on Windows with a renamed python or changing the shebang (as documented in the section below)
 
 It may or may not compile with an OSX based cross compiler. I dunno.
 
