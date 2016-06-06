@@ -1,6 +1,3 @@
-Bytecode format
-===================
-
 Instructions are one byte and have a variable number of bytes afterwards.
 
 Note that this file describes the instruction set AS THE VM INTERPRETS IT,
@@ -40,7 +37,9 @@ rel mode
     * 15: TWL Section 1
     * 16: TWL Section 2
     * 17: TWL Section 3
-    * 18: Loader (internal use only)
+    * 18: ExeFs .text segment
+    * 19: ExeFs .data segment
+    * 20: ExeFs .ro segment
 
 find size pattern...
  * 2 + size bytes
