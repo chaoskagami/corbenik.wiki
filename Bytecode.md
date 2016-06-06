@@ -19,27 +19,29 @@ rel mode
   * Opcode 0x01
   * Chooses memory/patch relativity.
   * mode : The location and size to operate in.
-    * 0: NATIVE_FIRM (whole size)
-    * 1: AGB_FIRM (whole size)
-    * 2: TWL_FIRM (whole size)
-    * 3: Native Proc9 ExeFS
-    * 4: AGB Proc9 ExeFS
-    * 5: TWL Proc9 ExeFS
-    * 6: Native Section 0
-    * 7: Native Section 1
-    * 8: Native Section 2
-    * 9: Native Section 3
-    * 10: AGB Section 0
-    * 11: AGB Section 1
-    * 12: AGB Section 2
-    * 13: AGB Section 3
-    * 14: TWL Section 0
-    * 15: TWL Section 1
-    * 16: TWL Section 2
-    * 17: TWL Section 3
-    * 18: ExeFs .text segment
-    * 19: ExeFs .data segment
-    * 20: ExeFs .ro segment
+    * Boot only:
+      * 0x0: NATIVE_FIRM (whole size)
+      * 0x1: AGB_FIRM (whole size)
+      * 0x2: TWL_FIRM (whole size)
+      * 0x3: Native Proc9 ExeFS (Default during boot)
+      * 0x4: AGB Proc9 ExeFS
+      * 0x5: TWL Proc9 ExeFS
+      * 0x6: Native Section 0
+      * 0x7: Native Section 1
+      * 0x8: Native Section 2
+      * 0x9: Native Section 3
+      * 0xA: AGB Section 0
+      * 0xB: AGB Section 1
+      * 0xC: AGB Section 2
+      * 0xD: AGB Section 3
+      * 0xE: TWL Section 0
+      * 0xF: TWL Section 1
+      * 0x10: TWL Section 2
+      * 0x11: TWL Section 3
+    * Loader only:
+      * 0x12: ExeFs .text segment (Default with loader)
+      * 0x13: ExeFs .data segment
+      * 0x14: ExeFs .ro segment
 
 find size pattern...
  * 2 + size bytes
