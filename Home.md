@@ -16,7 +16,7 @@ I also had a number of mad science experiments which would be very hard to perfo
 
 ## Comparison
 
-If you want to know how Corbenik sizes up to other CFWs as of NOW - see [[Features]]. I don't intend to sugarcoat - Corbenik is under development and is incomplete. There will be no stable release until a number of common features are implemented, such as emunand.
+If you want to know how Corbenik sizes up to other CFWs as of NOW - see [[Features]]. I don't intend to sugarcoat - Corbenik is under development and is incomplete. There will be no true stable release until a number of common features are implemented. Right now, all releases should be considered experimental.
 
 However! It does have a few legs up on other CFWs, namely:
  * Injection of arbitrary ARM11 svc calls, including svcBackdoor.
