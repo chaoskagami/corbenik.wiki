@@ -7,7 +7,7 @@ Feature graph
 | CakesFW | Dec/Enc (SD) | Loadable Fixed | S EN T G Y P R | L B U I F | Speed/Read | Devs/Advanced Users | [2] |
 | Luma3DS | Enc(NAND) Dec(SD) | Builtin Dynamic | S E2 Y L B P U X R T G I | N/A | Speed |"Noob-proof" | [3] |
 | ReiNAND | Meme(SD) | Builtin Dynamic | S E1 L P F Y R | N/A | Readability | Minimalist | [4] |
-| Corbenik | Dec/Enc(SD) | Loadable Bytecode | S P Y L B F U X E1 | none yet | Read/Speed | Advanced Devs | [5] |
+| Corbenik | Dec/Enc(SD) | Loadable Bytecode | S P Y L B F U X EN | none yet | Read/Speed | Advanced Devs | [5] |
 | NTR | Hook | ARM11 Binaries | X F | X | Closed Src? | Being Dead | [6] |
 
  * R: Reboot patch
@@ -36,6 +36,7 @@ Misc features by CFW:
    * Wolfvak/icing
      * UNITINFO
      * svcBackdoor (o3DS only)
+   * EmuNAND count is hard-limited in the code to 0x9 (Or 10 emunands) but recompilation allows more.
  * Luma
    * Loader replacement. CPU speed/language emulation
    * ARM11 XN Clear (dev)
@@ -47,6 +48,7 @@ Misc features by CFW:
      * Baked in: CPU speed change
    * ARM11 XN Clear
    * AltMenu patch (courtesy @Reisyukaku)
+   * EmuNAND count is hard limited in the menu code to 0x9 (Or 10 emunands.) Changing the max or injection to the config file would allow more, up to 0xFF (or 255, which is a limit of the menu code.)
 
 [1] I'm not just referring to speed; I'm referring to purpose-based optimization. For example; do you want something well documented? Would you choose a slower algorithm that can be more easily debugged at the expense of speed? Would you use preprocessor macros to use different implementations?
 
