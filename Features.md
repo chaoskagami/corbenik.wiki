@@ -68,6 +68,8 @@ In practice, updating patches is a pain and better done by offset patches like L
 
 Either way, Cakes allows doing some things the other firmware authors would probably call idiotic; I call them smart since I get a choice. Cakes is lacking a few things from Luma3DS mainly because (in my opinion) the patch format is problematic and not really future proof or extensible.
 
+On the upside, the static offsets mean nothing can go wrong if you enable the correct options. It IS possible to hit false positives on memory searches theoretically. This might be seen as a benefit.
+
 [3] "Noob-proof" as github states very perfectly describes it for better or worse. It can do a lot, has a very good focus on what it wants to do and probably works good enough for 90% of users. It handles the vast majority of use cases well and sanely. You will never brick with Luma, but by the same token, a number of options aren't exposed to prevent users shooting themselves in the foot.
 
 As I've been told by @TuxSH - "Noob-proof" != Just for noobs. I agree. I do find that "Noob-proof" as a goal tends to somewhat limit the people who truly understand what they're doing. This isn't a bad thing. Simply a design choice.
