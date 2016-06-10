@@ -78,7 +78,7 @@ My only real complaint about Luma is the sheer amount of pointer math instead of
 
 [4] Reisyukaku has fallen behind a bit; his firmware is still in use and rather slim. He does, however, do some fancy ass magic to load a re-encrypted copy (?) of the nintendo firmware using a key refered to as the 'memekey'. How encrypting data differently makes it any less illegal to rehost I have no clue.
 
-[5] Yes, Corbenik currently lacks quite a few things from this graph. Quite. A. Few. This will change with time.
+[5] We aren't missing a lot anymore, and there's plenty of documentation on design goals elsewhere on this wiki.
 
 [6] Okay, first - I could rant about how NTR was harming us long run for hours. I won't rant for hours, but I will explain some of the rationale here:
 
