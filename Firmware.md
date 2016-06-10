@@ -24,4 +24,4 @@ New 3DS AGB_FIRM (Firmware for GBA games):
   * cetk: http://nus.cdn.c.shop.nintendowifi.net/ccs/download/0004013820000202/cetk
   * firm: http://nus.cdn.c.shop.nintendowifi.net/ccs/download/0004013820000202/00000000
 
-Note that while latest is usually greatest, if you MUST use 11.0 FIRMs, please enable both the loader replacement and service fix. Nintendo broke quite a bit, and it was quite literally a anti-hack update. Loader alleviates the ASLR issue, and svcBackdoor will be restored by the latter.
+Note that while latest is usually greatest, if you MUST use 11.0 FIRMs, please enable at minimum the loader replacement, and if you plan on running NTR/Retroarch/HBMenu svcBackdoor. Nintendo broke quite a bit. It was quite literally a anti-hack update. Loader alleviates the ASLR issue, and many homebrew applications require svcBackdoor currently.
