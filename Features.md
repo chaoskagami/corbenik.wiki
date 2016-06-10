@@ -1,13 +1,14 @@
 Feature graph
 ===================
 
+(Please note that this graph is NOT intended to be biased towards Corbenik, so if you find anything incorrect, please submit a bug report or nag me on GBATemp. Thanks.)
 
 | CFW | Firms? | Patch Method | Supplies Officially | 3rd Party | Optimization[1] | Focus? | Notes |
 |-----|--------|--------------|---------------------|-----------|-----------------|--------|-------|
 | CakesFW | Dec/Enc (SD) | Loadable Fixed | S EN T G Y P R | L B U I F | Speed/Read | Devs/Advanced Users | [2] |
-| Luma3DS | Enc(NAND) Dec(SD) | Builtin Dynamic | S E2 Y L B P U X R T G I | N/A | Speed |"Noob-proof" | [3] |
-| ReiNAND | Meme(SD) | Builtin Dynamic | S E1 L P F Y R | N/A | Readability | Minimalist | [4] |
-| Corbenik | Dec/Enc(SD) | Loadable Bytecode | S P Y L B F U X EN | none yet | Read/Speed | Advanced Devs | [5] |
+| Luma3DS | Enc (NAND), Dec (SD) | Builtin Dynamic | S E2 Y L B P U X R T G I | N/A | Speed |"Noob-proof" | [3] |
+| ReiNAND | Memekey (SD) | Builtin Dynamic | S E1 L P F Y R | N/A | Readability | Minimalist | [4] |
+| Corbenik | Dec/Enc (SD) | Loadable Bytecode | S P Y L B F U X EN R T G I | none yet | Read/Speed | Advanced Devs | [5] |
 | NTR | Hook | ARM11 Binaries | X F | X | Closed Src? | Being Dead | [6] |
 
  * R: Reboot patch
@@ -38,17 +39,18 @@ Misc features by CFW:
      * svcBackdoor (o3DS only)
    * EmuNAND count is hard-limited in the code to 0x9 (Or 10 emunands) but recompilation allows more.
  * Luma
-   * Loader replacement. CPU speed/language emulation
+   * Loader replacement. CPU speed/language emulation, NS patches, etc.
    * ARM11 XN Clear (dev)
    * Exception vector hook (dev)
+   * Chainloader
  * Corbenik
-   * Arbitrary svc call injection, including backdoor.
    * Loader replacement. Uses patch files.
      * Baked in: langemu (based on Luma)
      * Baked in: CPU speed change
+     * Baked in: Code dumping / loading
    * ARM11 XN Clear
-   * AltMenu patch (courtesy @Reisyukaku)
-   * EmuNAND count is hard limited in the menu code to 0x9 (Or 10 emunands.) Changing the max or injection to the config file would allow more, up to 0xFF (or 255, which is a limit of the menu code.)
+   * AltMenu patch
+   * EmuNAND count is hard limited in the menu code to 0x9 (Or 10 emunands.) Changing the max or injection to the config file would allow more, up to 0xFF (or 255, which is a limit of the menu code and can possibly be removed.)
 
 [1] I'm not just referring to speed; I'm referring to purpose-based optimization. For example; do you want something well documented? Would you choose a slower algorithm that can be more easily debugged at the expense of speed? Would you use preprocessor macros to use different implementations?
 
