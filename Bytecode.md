@@ -3,7 +3,7 @@
 Instructions are one byte and have a variable number of bytes afterwards.
 
 Note that this file describes the instruction set AS THE VM INTERPRETS IT,
-e.g. not as you'd write it for the assembler. Notable, the size operand is normally automatically calculated when it refers to data afterwards.
+e.g. not as you'd write it for the assembler. Notably, the size operand is normally automatically calculated, you should use labels rather than offsets for jump and you can specify strings/wstrings as data.
 
 Any integers of greater than one byte are not re-ordered to fit endianness.
 If you specify 0001 as a value, the vm will read this as: `uint16_t val = *((uint16_t*){0x00, 0x01})` Be aware of this. That is interpreted as 0x0100 on a 3DS.
