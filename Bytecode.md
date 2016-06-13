@@ -1,12 +1,12 @@
+*Please note that this documentation tends to lag behind the git repo and I only tend to update with releases. The most recent source of documentation is always either the VM itself in `source/interp.c` or the assembler.*
+
 Instructions are one byte and have a variable number of bytes afterwards.
 
 Note that this file describes the instruction set AS THE VM INTERPRETS IT,
 e.g. not as you'd write it for the assembler. Notable, the size operand is normally automatically calculated when it refers to data afterwards.
 
 Any integers of greater than one byte are not re-ordered to fit endianness.
-If you specify 0001 as a value, the vm will read this as: `uint16_t val = *((uint16_t*){0x00, 0x01})` Be aware of this.
-
-Unless otherwise noted, if an instruction doesn't succeed, it will abort the VM. When booting up, it'll noisily throw an error. In loader, it will trigger svcBreak.
+If you specify 0001 as a value, the vm will read this as: `uint16_t val = *((uint16_t*){0x00, 0x01})` Be aware of this. That is interpreted as 0x0100 on a 3DS.
 
 nop
   * 1 byte
@@ -46,7 +46,7 @@ rel mode
 find size pattern...
  * 2 + size bytes
  * opcode 0x02
- * Finds a pattern in memory. On success, operations will be performed relative to the beginning of the found pattern.
+ * Finds a pattern in memory. On success, the offset pointer is moved to the beginning of the match and the `f` flag will be set.
  * size
    * 1 byte
    * How many bytes the pattern is.
@@ -73,7 +73,7 @@ fwd <count>
 set size data...
  * 2 + size bytes
  * opcode 0x05
- * Copies the bytes in <data> to the current location pointed to, and increments the current location by <size> bytes copied.
+ * Copies the bytes in `data` to the current location pointed to, and increments the current offset by `size` bytes copied.
  * size
    * 1 byte
    * How many bytes to copy.
@@ -84,7 +84,7 @@ set size data...
 test size data...
  * 2 + size bytes
  * opcode 0x06
- * Tests if the current location's data is equivalent to data, and sets flags accordingly.
+ * Tests if the data at the current offset is equivalent to `data`, and sets flags accordingly.
  * size
    * 1 byte
    * Size of data to test against.
@@ -92,10 +92,10 @@ test size data...
    * size bytes
    * Pattern to test.
 
-jmp offset
+jmp[eq|ne|lt|gt|le|ge|f|nf] offset
  * 3 bytes
- * opcode 0x07
- * Unconditionally jumps to absolute offset instruction within the bytecode, and resumes execution from there. Note that the assembler should be passed the number of instruction, not the offset, and will automatically calculate the offset needed.
+ * opcodes 0x07, 0x17, 0x27, 0x37, 0x47, 0x57, 0x67, 0x77, 0x87
+ * Jumps to absolute offset instruction within the bytecode, and resumes execution from there. A condition can be specified and a jump will only occur if the condition is true. 
  * offset
    * 2 bytes
    * Offset to jump to.
@@ -103,7 +103,7 @@ jmp offset
 rewind
  * 1 byte
  * opcode 0x08
- * Resets the location to the beginning of the space we're working off.
+ * Resets the current offset to the beginning.
 
 and size data...
  * 2 + size bytes
@@ -157,57 +157,27 @@ ver version
 clf
  * 1 byte
  * opcode 0x0E
- * Clears flags set by test/ver.
+ * Clears flags set by test/ver/find.
 
-jmpeq offset
- * 3 bytes
- * opcode 0x17
- * Jumps if equal flag is set to an absolute offset within the bytecode, and resumes execution from there. Note that the assembler should be passed the number of instruction, not the offset, and will automatically calculate the offset needed.
- * offset
-   * 2 bytes
-   * Offset to jump to.
+n3ds
+ * 1 byte
+ * opcode 0x10
+ * Sets the eq flag if the console is an n3DS.
 
-jmpne offset
- * 3 bytes
- * opcode 0x27
- * Jumps if equal flag is not set to an absolute offset within the bytecode, and resumes execution from there. Note that the assembler should be passed the number of instruction, not the offset, and will automatically calculate the offset needed.
+seek offset
+ * 5 bytes
+ * opcode 0x0F
+ * Seeks to an absolute offset in the data buffer.
  * offset
-   * 2 bytes
-   * Offset to jump to.
+   * 4 bytes
+   * The absolute offset to seek to as uint32_t.
 
-jmplt offset
- * 3 bytes
- * opcode 0x37
- * Jumps if less than flag is set to an absolute offset within the bytecode, and resumes execution from there. Note that the assembler should be passed the number of instruction, not the offset, and will automatically calculate the offset needed.
- * offset
-   * 2 bytes
-   * Offset to jump to.
-
-jmpgt offset
- * 3 bytes
- * opcode 0x47
- * Jumps if greater than flag is set to an absolute offset within the bytecode, and resumes execution from there. Note that the assembler should be passed the number of instruction, not the offset, and will automatically calculate the offset needed.
- * offset
-   * 2 bytes
-   * Offset to jump to.
-
-jmple offset
- * 3 bytes
- * opcode 0x57
- * Jumps if less than or equal flag is set, to an absolute offset within the bytecode, and resumes execution from there. Note that the assembler should be passed the number of instruction, not the offset, and will automatically calculate the offset needed.
- * offset
-   * 2 bytes
-   * Offset to jump to.
-
-jmpge offset
- * 3 bytes
- * opcode 0x67
- * Jumps if greater than or equal flag is set, to an absolute offset within the bytecode, and resumes execution from there. Note that the assembler should be passed the number of instruction, not the offset, and will automatically calculate the offset needed.
- * offset
-   * 2 bytes
-   * Offset to jump to.
+abort[eq|ne|lt|gt|f|nf]
+ * 1 byte
+ * opcodes 0x18, 0x28, 0x38, 0x48, 0x58, 0x68, 0x78
+ * Aborts the VM, optionally specifying a condition.
 
 next
  * 1 byte
  * Opcode 0xFF
- * Resets state to default, and changes the base of code to the next instruction. This opcode is not meant to be used directly - it's emitted when generating caches.
+ * Resets state to default, and changes the base of code to the next instruction. This opcode is not meant to be used directly - it's emitted when generating caches to separate distinct patches.
