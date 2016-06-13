@@ -1,4 +1,6 @@
-This is (yet another) CFW for the 3DS. Unlike other CFWs, this was mostly written from scratch and for fun. I'm a control freak, and this carries quite a bit of my mindset being a LFS/Gentoo user.
+![Corbenik](https://raw.github.com/wiki/chaoskagami/corbenik/corbenik-logo.png)
+
+Corbenik is (yet another) CFW for the 3DS. Unlike other CFWs, this was mostly written from scratch and for fun. I'm a control freak, and this carries quite a bit of my mindset being a LFS/Gentoo user.
 
 Some parts are inherited from other CFWs - e.g. the firmware loading code in `src/firm` is mostly based on Cakes, and the patch bytecode is based on Luma3DS' implementation in C (though it isn't really derived from it.)
 
@@ -20,13 +22,12 @@ If you want to know how Corbenik sizes up to other CFWs as of NOW - see [[Featur
 
 However! It does have a few legs up on other CFWs, namely:
  * Bytecode patches.
- * Loader can both dump and replace code.
+ * Loader can both dump and replace code, as well as apply patches.
  * Pretty much every simple patch that Luma3DS has, and most every patch for loader.
    * All of the common bits aside from the exception vector hook, basically.
- * Loader is the same size as Nintendo's when using 11.0 or 10.4 FIRMs.
  * The CFW is a little slower to boot than Cakes, and loader takes negligibly longer to load stuff. I may be able to optimize more, but at this point it is fast enough to not impact people.
 
-Feedback is welcome, but don't report anything obvious in nightlies. By obvious, I mean immediate and complete lockups in any setup. Otherwise, file a bug or complain to me on GBATemp (especially if you have an O3DS.)
+Feedback is welcome, but don't report anything obvious in nightlies. By obvious, I mean immediate and complete lockups in any setup, or crashes that occur 99% of the time. Otherwise, file a bug or complain to me on GBATemp (especially if you have an O3DS.)
 
 For compilation instructions, see [[Building]].
 
