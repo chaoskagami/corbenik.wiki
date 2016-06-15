@@ -7,10 +7,11 @@ You'll need the following to compile:
  * git
  * python2
  * arm-none-eabi-gcc (as in, devkitarm's)
+ * gcc (as in a POSIX host gcc - don't ask for VS support)
  * bash (as /bin/bash)
  * ctrulib (from git)
 
-To clone: use `git clone --recursive`. Starting very soon-ish, there will be submodules. This is to prevent including other unrelated software in my repo directly.
+To clone: use `git clone --recursive`.
 
 To build: run `make`. Output is in `out`. Done. Optionally, parallel make works - I carefully specified dependencies - so you can pass `-jN` to speed it up. We are not a project that allows crapping out the second the make jobserver enters the picture.
 
