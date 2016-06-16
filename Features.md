@@ -51,6 +51,7 @@ Misc features by CFW:
    * ARM11 XN Clear
    * AltMenu patch
    * EmuNAND count is hard limited in the menu code to 0x9 (Or 10 emunands.) Changing the max or injection to the config file would allow more, up to 0xFF (or 255, which is a limit of the menu code and can possibly be removed.)
+   * Reversed EmuNAND layout (e.g. at back of disk rather than front.) Nothing userland supports this at the moment, so you'll have to use dd. 
 
 [1] I'm not just referring to speed; I'm referring to purpose-based optimization. For example; do you want something well documented? Would you choose a slower algorithm that can be more easily debugged at the expense of speed? Would you use preprocessor macros to use different implementations?
 
