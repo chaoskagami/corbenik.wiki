@@ -1,7 +1,9 @@
 Next
 -------------
 
- * Finish adding function call menus, and convert the toplevel menu to use the new menu code like patches/options.
+ * Finish up adding @Wolfvak's debug code for saving chunks of data (more code than it sounds like)
+ * Implement inversely positioned EmuNAND - e.g. at (last sector - size) rather than the front. This would allow shrinking the fat partition to get more emunand space, and expanding the fat partition to trash them. Front is bad because it means the layout can't change as needed.
+   * This will probably be incompatible with everything in existence. Sorry, guys. D9 and EmuNand9 won't handle it.
 
 Shortterm
 -------------
