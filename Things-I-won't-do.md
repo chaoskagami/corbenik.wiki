@@ -15,7 +15,7 @@ Maybe someday
 
  * Loading firmware from sysnand.
 
-Maybe someday. Not today. I don't see this as a feature unless it's opt-in rather than opt-out.
+Maybe someday. Not today. I don't see this as a feature unless it's opt-in rather than opt-out, and this means a firmware menu needs to be implemented.
 
  * 3dsx
 
