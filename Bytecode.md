@@ -11,8 +11,7 @@ If you specify 0001 as a value, the vm will read this as: `uint16_t val = *((uin
 nop
   * 1 byte
   * Opcode 0x00
-	Does nothing. Not actually treated as an instruction,
-    rather just skipped over. This is mainly just for compatibility.
+  * Does nothing. Not actually treated as an instruction, rather just skipped over. This is mainly just for compatibility.
 
 rel mode
   * 2 bytes
