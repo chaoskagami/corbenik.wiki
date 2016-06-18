@@ -7,11 +7,11 @@ It may or may not compile with an OSX based setup. I dunno.
 
 You'll need the following to compile:
 
- * git
- * python2
- * arm-none-eabi-gcc (as in, devkitarm's)
- * gcc (as in a POSIX host gcc - don't ask for VS support)
- * bash (as /bin/bash)
+ * `git`
+ * `python2`
+ * `arm-none-eabi-gcc` (as in, devkitarm's)
+ * `gcc` / `g++` (as in a POSIX host gcc - don't ask for VS support)
+ * `bash` (as `/bin/bash`)
  * ctrulib (from git)
 
 To clone: use `git clone --recursive`.
