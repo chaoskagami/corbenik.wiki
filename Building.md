@@ -1,7 +1,4 @@
-Okay, first thing's first. I can't support compiling on Windows.
-
-The repo abuses symbolic links, relies on certain software being present which isn't with devkitPro, and has host tools which are untested on Windows.
-You're on your own. According to people on the forums, however, it builds fine on Windows with a renamed/symlinked python and the use of cygwin as the host gcc.
+Okay, first thing's first. I can't support compiling on Windows. This repo abuses submodules, relies on unix-like behavior, has host tools which are untested on Windows, and you'd have to use a cygwin-based devkitPro built from source. Set up a VM or use Linux.
 
 It may or may not compile with an OSX based setup. I dunno.
 
