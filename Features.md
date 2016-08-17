@@ -1,7 +1,7 @@
 Feature graph
 ===================
 
-(Please note that this graph is NOT intended to be biased towards Corbenik, so if you find anything incorrect, please submit a bug report or nag me on GBATemp. Thanks.)
+(Please note that this graph is NOT intended to be biased towards Corbenik, so if you find anything incorrect, please submit a bug report or nag me. Thanks.)
 
 | CFW | Firms? | Patch Method | Supplies Officially | 3rd Party | Optimization[1] | Focus? | Notes |
 |-----|--------|--------------|---------------------|-----------|-----------------|--------|-------|
