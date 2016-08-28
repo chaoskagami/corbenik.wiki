@@ -20,7 +20,7 @@ I also had a number of mad science experiments which would be very hard to perfo
 
 If you want to know how Corbenik sizes up to other CFWs as of NOW - it has most of what other CFWs support. I don't intend to sugarcoat - Corbenik is under development, is incomplete, and possibly unstable.
 
-All the common
+All the common features expected out of a CFW are supported. This is probably explained better by the README.
 
 Feedback is welcome, but don't report anything obvious in nightlies. By obvious, I mean immediate and complete lockups in any setup, or crashes that occur 99% of the time. Otherwise, file a bug or complain to me on GBATemp.
 
