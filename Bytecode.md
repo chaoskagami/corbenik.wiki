@@ -1,4 +1,4 @@
-*Please note that this documentation tends to lag behind the git repo and I only tend to update with releases. The most recent source of documentation is always either the VM itself in `source/interp.c` or the assembler.*
+*Please note that this documentation tends to lag behind the git repo and I only tend to update with releases. The most recent source of documentation is always either the VM itself in `boot/interpeter.c` or the assembler.*
 
 Instructions are one byte and have a variable number of bytes afterwards.
 
@@ -59,7 +59,7 @@ back count
  * Moves back count bytes from current position.
  * count
    * 1 byte
-   * How many bytes to rewind.
+   * How many bytes to move.
 
 fwd <count>
  * 2 bytes
@@ -67,7 +67,7 @@ fwd <count>
  * Moves forward count bytes from current position.
  * count
    * 1 byte
-   * How many bytes to rewind.
+   * How many bytes to move.
 
 set size data...
  * 2 + size bytes
